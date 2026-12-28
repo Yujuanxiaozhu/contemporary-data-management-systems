@@ -9,7 +9,7 @@
 依照 [README](../README.md) 准备 Python、PostgreSQL、已核准的课堂快照、Playwright 和本机 Edge。以下命令从项目根目录运行，输出应指定新的私有目录。第一条执行五组回归，第二条使用新的临时库和两个隔离的浏览器会话生成实拍截图。
 
 ```powershell
-$out = "..\课堂数据\新验收记录"
+$out = "..\..\课堂数据\新验收记录"
 & $py run_acceptance.py $data $out --reviewed-permission
 & $py run_acceptance.py $data $out --reviewed-permission --screens-only
 ```
