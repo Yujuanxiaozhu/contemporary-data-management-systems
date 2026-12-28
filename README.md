@@ -1,3 +1,14 @@
+# 当代数据管理系统
+
+| 课程项目 | 数据库 | 项目入口 |
+|---|---|---|
+| 大作业一 · 在线问卷系统 | MongoDB | [运行说明](#pj1) · [代码](app/) · [设计与测试](docs/) |
+| 大作业二 · 新豆瓣电影评分与兴趣社区 | PostgreSQL | [运行说明](pj2-new-douban/README.md) · [数据库设计](pj2-new-douban/docs/DATABASE.md) · [测试用例](pj2-new-douban/docs/TESTS.md) · [AI 使用记录](pj2-new-douban/docs/AI.md) |
+
+两个项目独立运行。问卷系统沿用仓库根目录，新豆瓣的源码、依赖和文档均位于 [pj2-new-douban](pj2-new-douban/) 子目录。请分别创建虚拟环境。新豆瓣的课堂数据与实拍截图不在公开仓库中。
+
+<a id="pj1"></a>
+
 # 基于 MongoDB 的问卷系统
 
 这是一个两阶段课程项目。系统使用 FastAPI、MongoDB、Jinja2 和原生 JavaScript：第一阶段实现账户、问卷、题目校验、跳转、填写和统计；第二阶段在原代码上加入可复用题目、固定版本、分享、题库、使用追踪和本人跨问卷统计。已发布问卷的结构不可直接修改，需要创建修订草稿。

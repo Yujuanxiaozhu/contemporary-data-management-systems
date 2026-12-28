@@ -1,0 +1,420 @@
+Excerpt. FILTER IDs mapped to local film numbers. CAPTURE entries show screen number only.
+
+verify_real.log
+SHA256 91c5abff48d9276815d22650a48dc3e4130959d171e86958f6fb68d40712b126
+D12  {"verified_films": 10, "verified_source_short_reviews": 20, "exact_readback": true, "title_tag_filter": true, "idempotent_reimport": true, "local_votes_reviews_users": 0, "snapshot_sha256": "6f0f742521e05abf632aaceac6428af2d4a93528d426039ab55857c16e987e73"}
+
+verify_real_api.log
+SHA256 fc6f609ea14f98adb6312bbf32ee194f44753422c0a02e95e661cb647105cf2a
+Q14  FILTER {'q': '星'} ['film-6']
+Q15  FILTER {'tag': '科幻'} ['film-6', 'film-7']
+Q16  FILTER {'q': '星', 'tag': '科幻'} ['film-6']
+Q17  FILTER {'q': '星', 'tag': '犯罪'} []
+Q18  FILTER {'tag': '不存在的测试分类'} []
+Q19  PASS real snapshot list, title+tag filtering, exact details, source/interaction separation and rank exclusion 10
+
+verify_design.log
+SHA256 68d0243f5a2a5071834be760eda013a4cc156b78713450ca3bea092b1b7cb5de
+P1220    "checks": {
+P1221      "username": [
+P1222        "23505",
+P1223        "app_user_username_key"
+P1224      ],
+P1225      "missing_title": [
+P1226        "23502",
+P1227        null
+P1228      ],
+P1229      "missing_score": [
+P1230        "23514",
+P1231        "film_check"
+P1232      ],
+P1233      "blank_tag": [
+P1234        "23514",
+P1235        "required_text_check"
+P1236      ],
+P1237      "missing_parent": [
+P1238        "23503",
+P1239        "rating_film_id_fkey"
+P1240      ],
+P1241      "stars_0": [
+P1242        "23514",
+P1243        "rating_stars_check"
+P1244      ],
+P1245      "stars_4.5": [
+P1246        "23514",
+P1247        "rating_stars_check"
+P1248      ],
+P1249      "stars_6": [
+P1250        "23514",
+P1251        "rating_stars_check"
+P1252      ],
+P1253      "duplicate_vote": [
+P1254        "23505",
+P1255        "rating_pkey"
+P1256      ],
+P1257      "self_follow": [
+P1258        "23514",
+P1259        "follow_check"
+P1260      ],
+P1261      "duplicate_follow": [
+P1262        "23505",
+P1263        "follow_pkey"
+P1264      ],
+P1265      "self_like": [
+P1266        "23514",
+P1267        null
+P1268      ],
+P1269      "duplicate_like": [
+P1270        "23505",
+P1271        "review_like_pkey"
+P1272      ],
+P1273      "author_change": [
+P1274        "23514",
+P1275        null
+P1276      ]
+P1277    },
+P1278    "cascade": true,
+P1279    "stats": [
+P1280      [
+P1281        "insert",
+P1282        2,
+P1283        "4.00",
+P1284        [
+P1285          0,
+P1286          0,
+P1287          1,
+P1288          0,
+P1289          1
+P1290        ]
+P1291      ],
+P1292      [
+P1293        "edit",
+P1294        2,
+P1295        "4.50",
+P1296        [
+P1297          0,
+P1298          0,
+P1299          0,
+P1300          1,
+P1301          1
+P1302        ]
+P1303      ],
+P1304      [
+P1305        "withdraw",
+P1306        1,
+P1307        "4.00",
+P1308        [
+P1309          0,
+P1310          0,
+P1311          0,
+P1312          1,
+P1313          0
+P1314        ]
+P1315      ],
+P1316      [
+P1317        "clear",
+P1318        0,
+P1319        null,
+P1320        [
+P1321          0,
+P1322          0,
+P1323          0,
+P1324          0,
+P1325          0
+P1326        ]
+P1327      ]
+P1328    ]
+P1329  }
+
+verify_interactions.log
+SHA256 9c1c0a131448af15b80de8c9d2bb92a27bfd66f89bee6d31bcdd714c4a1cc47e
+I14  HTTP GET /api/films 200
+I15  PASS real film IDs match captured snapshot
+I16  HTTP GET /api/films/1 200
+I17  STATS 1 0 None [0, 0, 0, 0, 0] likes []
+I18  PASS initial score and reviews contain only genuine imported source records
+I19  HTTP GET /api/rankings 200
+I20  PASS empty local ranking excludes films with no votes
+I21  HTTP GET /api/me 401
+I22  PASS anonymous private profile denied
+I23  HTTP POST /api/register 201
+I24  HTTP POST /api/register 201
+I25  HTTP POST /api/register 409
+I26  HTTP POST /api/login 401
+I27  HTTP POST /api/login 200
+I28  HTTP POST /api/login 200
+I29  HTTP GET /api/me 200
+I30  HTTP GET /api/me 200
+I31  PASS register, duplicate-name rejection, wrong-password rejection, login and profile
+I32  HTTP GET /api/me 200
+I33  HTTP GET /api/me 200
+I34  HTTP GET /api/me 200
+I35  HTTP GET /api/me 200
+I36  PASS logged-in initial personal interaction history is empty
+I37  HTTP PUT /api/films/1/mark 200
+I38  HTTP GET /api/me 200
+I39  PASS watch mark wish is a single current record
+I40  HTTP PUT /api/films/1/mark 200
+I41  HTTP GET /api/me 200
+I42  PASS watch mark watching is a single current record
+I43  HTTP PUT /api/films/1/mark 200
+I44  HTTP GET /api/me 200
+I45  PASS watch mark watched is a single current record
+I46  HTTP DELETE /api/films/1/mark 200
+I47  HTTP GET /api/me 200
+I48  PASS watch mark removed
+I49  HTTP POST /api/films/1/rating 422
+I50  HTTP POST /api/films/1/rating 422
+I51  HTTP POST /api/films/1/rating 422
+I52  HTTP POST /api/films/1/rating 422
+I53  HTTP POST /api/films/1/rating 422
+I54  HTTP GET /api/films/1 200
+I55  STATS 1 0 None [0, 0, 0, 0, 0] likes []
+I56  PASS five malformed rating cases leave source film unvoted
+I57  HTTP POST /api/films/1/rating 401
+I58  PASS anonymous rating write denied
+I59  HTTP POST /api/films/1/evaluation 201
+I60  HTTP POST /api/films/1/rating 409
+I61  HTTP GET /api/films/1 200
+I62  STATS 1 1 3.0 [0, 0, 1, 0, 0] likes [0]
+I63  PASS atomic evaluation and duplicate rating rejection
+I64  HTTP POST /api/films/1/rating 201
+I65  HTTP GET /api/films/1 200
+I66  STATS 1 2 4.0 [0, 0, 1, 0, 1] likes [0]
+I67  PASS two test votes yield exact mean/count/distribution equal to hand check
+I68  HTTP GET /api/rankings 200
+I69  PASS rated genuine film present in ranking
+I70  HTTP POST /api/films/2/rating 201
+I71  HTTP GET /api/rankings 200
+I72  RANK [2, 1]
+I73  PASS higher average precedes larger vote count
+I74  HTTP PATCH /api/films/2/rating 200
+I75  HTTP GET /api/rankings 200
+I76  RANK [1, 2]
+I77  PASS equal average uses vote count
+I78  HTTP POST /api/films/2/rating 201
+I79  HTTP GET /api/rankings 200
+I80  RANK [1, 2]
+I81  PASS equal average and count use ascending film ID
+I82  HTTP PATCH /api/films/2/rating 200
+I83  HTTP GET /api/rankings 200
+I84  RANK [2, 1]
+I85  PASS edited vote moves second film to first
+I86  HTTP DELETE /api/films/2/rating 200
+I87  HTTP GET /api/rankings 200
+I88  RANK [1, 2]
+I89  PASS withdrawal restores previous order
+I90  HTTP DELETE /api/films/2/rating 200
+I91  HTTP GET /api/rankings 200
+I92  RANK [1]
+I93  PASS last withdrawal removes only the second film
+I94  HTTP PATCH /api/films/1/rating 200
+I95  HTTP GET /api/films/1 200
+I96  STATS 1 2 4.5 [0, 0, 0, 1, 1] likes [0]
+I97  PASS rating update recalculates rather than adding a second vote
+I98  HTTP PATCH /api/films/1/review 404
+I99  HTTP DELETE /api/films/1/review 404
+I100  HTTP PATCH /api/films/1/review 200
+I101  HTTP GET /api/films/1 200
+I102  STATS 1 2 4.5 [0, 0, 0, 1, 1] likes [0]
+I103  PASS review author-specific update/delete and valid edit
+I104  HTTP POST /api/reviews/1/like 403
+I105  HTTP POST /api/reviews/1/like 201
+I106  HTTP POST /api/reviews/1/like 409
+I107  HTTP GET /api/films/1 200
+I108  STATS 1 2 4.5 [0, 0, 0, 1, 1] likes [1]
+I109  PASS self-like and duplicate like rejected; exact visible like count
+I110  HTTP DELETE /api/reviews/1/like 200
+I111  HTTP GET /api/films/1 200
+I112  STATS 1 2 4.5 [0, 0, 0, 1, 1] likes [0]
+I113  PASS unlike decreases visible count
+I114  HTTP POST /api/reviews/1/like 201
+I115  HTTP POST /api/users/2/follow 422
+I116  HTTP POST /api/users/1/follow 201
+I117  HTTP POST /api/users/1/follow 409
+I118  HTTP GET /api/me/following 200
+I119  HTTP GET /api/me/followers 200
+I120  PASS directed follow relation, self and duplicate rejection
+I121  HTTP GET /api/me/feed 200
+I122  PASS following feed combines live rating and review without duplicate item
+I123  HTTP POST /api/lists 201
+I124  HTTP POST /api/lists/1/items 403
+I125  HTTP POST /api/lists/1/items 201
+I126  HTTP POST /api/lists/1/items 409
+I127  HTTP GET /api/lists/1 200
+I128  HTTP GET /api/lists/1 200
+I129  PASS list creation, public viewing, owner write and duplicate rejection
+I130  HTTP POST /api/lists/1/items 201
+I131  HTTP GET /api/lists/1 200
+I132  PASS two genuine films coexist in list
+I133  HTTP DELETE /api/lists/1/items/2 200
+I134  HTTP DELETE /api/lists/1/items/1 403
+I135  HTTP DELETE /api/lists/1/items/1 200
+I136  HTTP GET /api/lists/1 200
+I137  PASS only list owner can remove film
+I138  HTTP DELETE /api/lists/1 403
+I139  HTTP DELETE /api/lists/1 200
+I140  HTTP GET /api/films/1 200
+I141  STATS 1 2 4.5 [0, 0, 0, 1, 1] likes [1]
+I142  PASS list deletion leaves genuine film intact
+I143  HTTP DELETE /api/films/1/rating 200
+I144  HTTP GET /api/films/1 200
+I145  STATS 1 1 5.0 [0, 0, 0, 0, 1] likes [1]
+I146  HTTP GET /api/films/1 200
+I147  STATS 1 1 5.0 [0, 0, 0, 0, 1] likes [1]
+I148  PASS rating withdrawal preserves author review and recalculates aggregate
+I149  HTTP GET /api/me/feed 200
+I150  PASS feed keeps remaining review when rating withdrawn
+I151  HTTP POST /api/films/1/evaluation 409
+I152  HTTP GET /api/films/1 200
+I153  STATS 1 1 5.0 [0, 0, 0, 0, 1] likes [1]
+I154  PASS combined rating+duplicate-review rolls back without extra rating
+I155  HTTP DELETE /api/films/1/rating 200
+I156  HTTP GET /api/films/1 200
+I157  STATS 1 0 None [0, 0, 0, 0, 0] likes [1]
+I158  HTTP GET /api/rankings 200
+I159  PASS all votes withdrawn; film leaves ranking and histogram resets
+I160  HTTP DELETE /api/films/1/review 200
+I161  HTTP DELETE /api/reviews/1/like 404
+I162  HTTP GET /api/films/1 200
+I163  STATS 1 0 None [0, 0, 0, 0, 0] likes []
+I164  HTTP GET /api/me/feed 200
+I165  PASS review deletion cascades likes and removes feed item
+I166  HTTP DELETE /api/users/1/follow 200
+I167  HTTP GET /api/me/following 200
+I168  HTTP GET /api/me/followers 200
+I169  PASS unfollow clears both directions
+I170  CONCURRENT [201, 409]
+I171  HTTP GET /api/films/1 200
+I172  STATS 1 1 3.0 [0, 0, 1, 0, 0] likes []
+I173  PASS concurrent duplicate API rating yields one 201 and one 409
+I174  HTTP DELETE /api/films/1/rating 200
+I175  HTTP GET /api/films/1 200
+I176  STATS 1 0 None [0, 0, 0, 0, 0] likes []
+I177  PASS genuine source score, synopsis and original short reviews unchanged
+I178  PASS all test votes and reviews have been withdrawn
+I179  HTTP POST /api/logout 200
+I180  HTTP GET /api/me 401
+I181  PASS logout invalidates session
+I182  HTTP POST /api/logout 200
+I183  HTTP GET /api/me 401
+I184  PASS second session also invalidated
+I187  {"genuine_films": 10, "genuine_source_reviews": 20, "passed": 42, "skipped": [], "scope": "local isolated actual API/database test traffic only; no test data exported"}
+
+verify_ui.log
+SHA256 aef20e257f664a3d53618199209bd727edf3cc0973883e9a8e7b87d257cfb743
+U12  PASS catalog, synopsis and short review counts 10
+U13  PASS title and tag filter, reset
+U14  PASS rank order, reversal after edit, withdrawal
+U15  PASS review create/delete, two-film list, remove, delete, logout
+
+verify_screens.log
+SHA256 115b4fa3fc5d21c6fb0dd12330930fb61ea5320d9d4b9328decdb314963da77b
+S12  HTTP GET / 200
+S13  HTTP GET /api/films 200
+S14  HTTP GET /api/films/1 200
+S15  CAPTURE 01
+S16  HTTP GET /api/films 200
+S17  HTTP GET /api/films/6 200
+S18  CAPTURE 02
+S19  HTTP GET /api/films 200
+S20  CAPTURE 03
+S21  HTTP GET /api/films 200
+S22  HTTP GET /api/films/1 200
+S23  HTTP POST /api/register 201
+S24  HTTP POST /api/login 200
+S25  HTTP GET /api/me 200
+S26  HTTP GET /api/films/1 200
+S27  HTTP GET /api/me 200
+S28  HTTP PUT /api/films/1/mark 200
+S29  HTTP GET /api/films 200
+S30  HTTP GET /api/films/1 200
+S31  HTTP GET /api/me 200
+S32  HTTP POST /api/films/1/rating 201
+S33  HTTP GET /api/films 200
+S34  HTTP GET /api/films/1 200
+S35  HTTP GET /api/me 200
+S36  HTTP POST /api/films/1/review 201
+S37  HTTP GET /api/films 200
+S38  HTTP GET /api/films/1 200
+S39  HTTP GET /api/me 200
+S40  CAPTURE 04
+S41  HTTP PATCH /api/films/1/review 200
+S42  HTTP GET /api/films 200
+S43  HTTP GET /api/films/1 200
+S44  HTTP GET /api/me 200
+S45  CAPTURE 05
+S46  HTTP GET /api/me 200
+S47  HTTP POST /api/lists 201
+S48  HTTP GET /api/lists/1 200
+S49  HTTP GET /api/films 200
+S50  HTTP POST /api/lists/1/items 201
+S51  HTTP GET /api/lists/1 200
+S52  HTTP GET /api/films 200
+S53  HTTP POST /api/lists/1/items 201
+S54  HTTP GET /api/lists/1 200
+S55  HTTP GET /api/films 200
+S56  CAPTURE 06
+S57  HTTP GET / 200
+S58  HTTP GET /api/films 200
+S59  HTTP GET /api/films/1 200
+S60  HTTP POST /api/register 201
+S61  HTTP POST /api/login 200
+S62  HTTP GET /api/me 200
+S63  HTTP GET /api/films/1 200
+S64  HTTP GET /api/me 200
+S65  HTTP POST /api/films/1/rating 201
+S66  HTTP GET /api/films 200
+S67  HTTP GET /api/films/1 200
+S68  HTTP GET /api/me 200
+S69  HTTP POST /api/reviews/1/like 201
+S70  HTTP GET /api/films/1 200
+S71  HTTP GET /api/me 200
+S72  CAPTURE 07
+S73  HTTP POST /api/reviews/1/like 409
+S74  CAPTURE 08
+S75  HTTP GET /api/me/following 200
+S76  HTTP GET /api/users/1/lists 200
+S77  HTTP POST /api/users/1/follow 201
+S78  HTTP GET /api/me/following 200
+S79  HTTP GET /api/users/1/lists 200
+S80  HTTP GET /api/me/following 200
+S81  HTTP GET /api/me/followers 200
+S82  HTTP GET /api/me/feed 200
+S83  CAPTURE 09
+S84  HTTP GET /api/me/following 200
+S85  HTTP GET /api/me/followers 200
+S86  HTTP GET /api/me/feed 200
+S87  CAPTURE 10
+S88  HTTP GET /api/films/2 200
+S89  HTTP GET /api/me 200
+S90  HTTP POST /api/films/2/rating 201
+S91  HTTP GET /api/films 200
+S92  HTTP GET /api/films/2 200
+S93  HTTP GET /api/me 200
+S94  HTTP GET /api/rankings 200
+S95  HTTP GET /api/films/2 200
+S96  HTTP GET /api/me 200
+S97  CAPTURE 11
+S98  HTTP PATCH /api/films/2/rating 200
+S99  HTTP GET /api/rankings 200
+S100  HTTP GET /api/films/2 200
+S101  HTTP GET /api/me 200
+S102  CAPTURE 12
+S103  HTTP DELETE /api/films/2/rating 200
+S104  HTTP GET /api/films/2 200
+S105  HTTP GET /api/rankings 200
+S106  HTTP GET /api/me 200
+S107  CAPTURE 13
+S108  HTTP GET /api/films/1 200
+S109  HTTP GET /api/me 200
+S110  HTTP DELETE /api/films/1/review 200
+S111  HTTP GET /api/rankings 200
+S112  HTTP GET /api/films/1 200
+S113  HTTP GET /api/me 200
+S114  CAPTURE 14
+S115  HTTP GET /api/me/following 200
+S116  HTTP GET /api/me/followers 200
+S117  HTTP GET /api/me/feed 200
+S118  CAPTURE 15
+S119  PASS Edge evidence 15

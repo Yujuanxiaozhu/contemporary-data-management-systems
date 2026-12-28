@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新豆瓣 · 小放映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#183830;font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+header{background:#133e35;color:white}main,.wrap{max-width:1140px;margin:auto;padding:20px 26px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:24px}h2{font-size:22px}
+small{color:#64746d}header small{color:#c6ddd2}button,input,select,textarea{font:inherit;max-width:100%;padding:7px 11px;border:1px solid #c0cec1;border-radius:7px;color:inherit;background:white}
+button{cursor:pointer;background:#e6efe7;border-color:transparent;color:#19493a}button:hover{border-color:#258562}
+.primary{color:white;background:#17604d}.light{color:#133e35;background:#f4cb79}header input{color:#153c33;width:152px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(335px,1.5fr);gap:26px}
+article,.panel{background:white;border:1px solid #dde2d9;border-radius:12px;padding:18px;margin:0 0 12px;overflow-wrap:anywhere}
+article.active{border-color:#1c7658;box-shadow:inset 4px 0 #1c7658}
+.link{border:0;background:none;padding:0;text-align:left;font-weight:bold;font-size:18px;color:#116247}
+.tag{border-radius:24px;font-size:14px;padding:4px 12px}
+.score{color:#a74c0b;font-weight:bold;margin-left:auto}.bar{height:8px;background:#e9eee6;border-radius:8px;flex:1}
+.bar span{display:block;background:#dc9f3c;height:100%;border-radius:8px}
+hr{border:0;border-top:1px solid #e3e9e2;margin:18px 0}textarea{width:100%;resize:vertical}
+#msg{min-height:26px;color:#943613}#account{margin-left:auto}
+summary{cursor:pointer}a{color:inherit}
+@media(max-width:760px){.grid{display:block}main,.wrap{padding:15px}header input{width:100%}#account{margin:0}}
+</style>
+<header><div class="wrap">
+<div class="row"><h1>新豆瓣 · 小放映室</h1><small>电影单类候选　/　来源标注见每部电影</small><b id="account"></b></div>
+<div class="row" id="loginbar">
+<input id="username" placeholder="账号（3–32 位）" autocomplete="off"><input type="password" id="password" placeholder="测试密码（≥8 位）" autocomplete="off"><input id="nickname" placeholder="注册昵称">
+<button class="light" onclick="sign(true)">注册并登录</button><button onclick="sign(false)">登录</button></div>
+<div id="tools" hidden><div class="row">
+<button onclick="personal()">我的记录</button><button onclick="social()">关注与动态</button><button onclick="out()">退出</button></div></div>
+</div></header>
+<main>
+<form class="row" id="search"><input id="q" placeholder="输入片名"><input id="tag" placeholder="标签，可用逗号分隔"><button class="primary">查询</button>
+<button type="button" onclick="resetFilms()">全部电影</button><button type="button" onclick="search(true)">站内高分榜</button></form>
+<div role="status" id="msg"></div>
+<div class="grid"><section><h2 id="heading"></h2><div id="cards"></div></section>
+<section id="detail" class="panel"></section></div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const button=(text,action,style='')=>'<button class="'+style+'" onclick="'+action+'">'+esc(text)+'</button>'
+const openFilm=(id,title)=>button(title,'showFilm('+id+')','link')
+const userBtn=(id,name)=>button(name+' #'+id,'person('+id+')','tag')
+let token='', me=null, current=1, ranking=false
+function notice(s){$('msg').textContent=s}
+window.onunhandledrejection=e=>{e.preventDefault();notice(e.reason.message)}
+async function api(path,method='GET',body){
+ const headers={'Content-Type':'application/json'}
+ if(token)headers.Authorization='Bearer '+token
+ const res=await fetch('/api/'+path,{method,headers,body:JSON.stringify(body)})
+ const data=await res.json()
+ if(!res.ok)throw Error(res.status+' · '+data.detail)
+ notice('')
+ return data
+}
+function session(){
+ $('account').textContent=me?me.nickname+' #'+me.id:'游客'
+ $('tools').hidden=!me
+ $('loginbar').style.display=me?'none':'flex'
+}
+async function sign(reg){
+ const data={username:$('username').value,password:$('password').value}
+ if(reg)await api('register','POST',{...data,nickname:$('nickname').value})
+ token=(await api('login','POST',data)).token
+ $('password').value=''
+ me=await api('me')
+ session()
+ await showFilm(current)
+}
+async function out(){
+ await api('logout','POST')
+ token='';me=null;session();await showFilm(current)
+}
+function sourceLabel(site){
+ const labels=new Map([['douban','豆瓣样例']])
+ return labels.get(site)||'其他来源'
+}
+function average(f){return f.voters?Number(f.mean).toFixed(2)+' / 5 · '+f.voters+' 人':'暂无评分 · 0 人'}
+async function browse(rank=false){
+ ranking=rank
+ const p=new URLSearchParams({q:$('q').value})
+ $('tag').value.split(/[,，]/).map(t=>t.trim()).filter(Boolean).forEach(t=>p.append('tag',t))
+ const fs=await api(rank?'rankings':'films?'+p)
+ $('heading').textContent=(rank?'站内高分榜':'电影目录')+' · '+fs.length
+ $('cards').innerHTML=fs.map(f=>'<article id="card'+f.id+'" class="'+(f.id===current?'active':'')+'"><div class="row">'+openFilm(f.id,f.title)+'<span class="score">'+average(f)+'</span></div><small>'+(sourceLabel(f.source_site)+' · ')+f.release_year+'　'+esc(f.directors.join(' / '))+'</small><div class="row">'+f.tags.map(t=>'<button class="tag" onclick="filterTag(this.textContent)">'+esc(t)+'</button>').join('')+'</div></article>').join('')||'<p>暂无符合条件的电影</p>'
+ return fs
+}
+async function search(rank=false){
+ display('正在查询…')
+ const fs=await browse(rank)
+ if(fs.length)await showFilm(fs[0].id)
+ else $('detail').textContent=rank?'发表第一票后，电影将进入榜单。':'试试其他片名或标签。'
+}
+function filterTag(t){$('tag').value=t;$('q').value='';return search()}
+function resetFilms(){$('q').value=$('tag').value='';return search()}
+$('search').onsubmit=e=>{e.preventDefault();search()}
+function display(html){$('detail').innerHTML=html}
+async function showFilm(id){
+ display('正在读取电影…')
+ current=id
+ const f=await api('films/'+id)
+ if(token)me=await api('me')
+ document.querySelectorAll('article').forEach(a=>a.classList.toggle('active',a.id==='card'+id))
+ const mine=k=>me?.[k].find(x=>x.film_id===id)
+ const rating=mine('ratings'),review=mine('reviews'),mark=mine('marks')
+ let h='<h2>'+esc(f.title)+' · '+f.release_year+'</h2><p>导演　'+esc(f.directors.join(' / '))+'　 ·　'+esc(f.tags.join('、'))+'</p><p>'+esc(f.synopsis)+'</p><h3>站内　'+average(f)+'</h3>'
+ for(let i=5;i>0;i--){
+  const n=f.distribution[i-1]
+  h+='<div class="row">'+i+' 星<div class="bar"><span style="width:'+n*100/(f.voters||1)+'%"></span></div>'+n+' 人</div>'
+ }
+  if(f.source_site==='douban'&&/^[1-9][0-9]{5,11}$/.test(f.source_id)){
+   const link='https://movie.douban.com/subject/'+f.source_id+'/'
+   h+='<p><a target="_blank" rel="noopener noreferrer" href="'+link+'">豆瓣原条目 ↗</a></p>'
+  }
+  h+='<details><summary>'+sourceLabel(f.source_site)+'参考分 '+f.source_score+' / 10　·　不计入本站</summary>'+f.samples.map(s=>'<p>'+esc(s.excerpt)+'</p>').join('')+'</details><hr>'
+ if(me){
+  h+='<h3>我的记录</h3><div class="row"><select id="state">'+['想看','在看','看过'].map((s,i)=>{let v=['wish','watching','watched'][i];return '<option value="'+v+'" '+(mark?.state===v?'selected':'')+'>'+s+'</option>'}).join('')+'</select>'+button('保存标记',"writeFilm('mark','PUT',{state:$('state').value})")+(mark?button('取消标记',"writeFilm('mark','DELETE')"):'')+'</div>'
+  h+='<div class="row"><select id="stars">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===rating?.stars?'selected':'')+'>'+n+' 星</option>').join('')+'</select>'+button(rating?'修改评分':'发表评分',"writeFilm('rating','"+(rating?'PATCH':'POST')+"',{stars:+$('stars').value})",'primary')+(rating?button('撤回评分',"writeFilm('rating','DELETE')"):'')+'</div>'
+  h+='<textarea id="body" placeholder="写下短评">'+esc(review?.body)+'</textarea><div class="row">'+button(review?'修改短评':'发表短评',"writeFilm('review','"+(review?'PATCH':'POST')+"',{body:$('body').value})",'primary')+(review?button('删除短评',"writeFilm('review','DELETE')"):'')+'</div><hr>'
+ }
+ h+='<h3>站内短评 · '+f.reviews.length+'</h3>'
+ for(const r of f.reviews){
+  h+=userBtn(r.user_id,r.nickname)+'　有用 '+r.likes+'<p>'+esc(r.body)+'</p>'
+  if(me&&me.id!==r.user_id)h+=button('有用',"like("+r.id+",'POST')")+button('取消赞',"like("+r.id+",'DELETE')")
+ }
+ display(h)
+}
+async function writeFilm(k,m,b){await api('films/'+current+'/'+k,m,b);await Promise.all([browse(ranking),showFilm(current)])}
+async function like(id,m){await api('reviews/'+id+'/like',m);await showFilm(current)}
+function listLinks(ls){return ls.map(l=>button(l.name,'showList('+l.id+')')).join(' ')||'暂无片单'}
+async function personal(){
+ me=await api('me')
+ let h='<h2>'+esc(me.nickname)+' 的记录</h2>'
+ for(const [k,label] of [['marks','标记'],['ratings','评分'],['reviews','短评']]){
+  h+='<h3>'+label+'</h3>'+me[k].map(x=>'<p>'+openFilm(x.film_id,x.title)+'　'+esc(x.body??(x.stars?x.stars+' 星':({wish:'想看',watching:'在看',watched:'看过'})[x.state]))+'</p>').join('')
+ }
+ display(h+'<h3>片单</h3>'+listLinks(me.lists)+'<div class="row"><input id="name" placeholder="片单名"><input id="description" placeholder="简介">'+button('创建片单','newList()')+'</div>')
+}
+async function newList(){const l=await api('lists','POST',{name:$('name').value,description:$('description').value});await showList(l.id)}
+async function showList(id){
+ const l=await api('lists/'+id), own=l.owner_id===me?.id
+ let h='<h2>'+esc(l.name)+'</h2><p>'+esc(l.description)+'</p><small>'+esc(l.created_at.slice(0,10))+'</small>'
+ for(const i of l.items)h+='<p>'+openFilm(i.film_id,i.title)+' · '+esc(i.reason)+(own?button('移除','removeItem('+id+','+i.film_id+')'):'')+'</p>'
+ if(own)h+='<div class="row"><select id="pick">'+(await api('films')).map(f=>'<option value="'+f.id+'">'+esc(f.title)+'</option>').join('')+'</select><input id="reason" placeholder="推荐语">'+button('加入片单','addItem('+id+')')+button('删除片单','deleteList('+id+')')+'</div>'
+ display(h)
+}
+async function removeItem(id,f){await api('lists/'+id+'/items/'+f,'DELETE');await showList(id)}
+async function addItem(id){await api('lists/'+id+'/items','POST',{film_id:+$('pick').value,reason:$('reason').value});await showList(id)}
+async function deleteList(id){if(confirm('确认删除此片单？')){await api('lists/'+id,'DELETE');await personal()}}
+async function person(id){
+ let h='<h2>用户 #'+id+'</h2>'
+ if(me&&me.id!==id){
+  const linked=(await api('me/following')).some(u=>u.id===id)
+  h+=button(linked?'取消关注':'关注',"follow("+id+",'"+(linked?'DELETE':'POST')+"')")
+ }
+ display(h+'<h3>公开片单</h3>'+listLinks(await api('users/'+id+'/lists')))
+}
+async function follow(id,m){await api('users/'+id+'/follow',m);await person(id)}
+async function social(){
+ let h='<h2>我的社区</h2>'
+ for(const [k,label] of [['following','关注'],['followers','粉丝']])h+='<h3>'+label+'</h3><p>'+(await api('me/'+k)).map(u=>userBtn(u.id,u.nickname)).join(' ')+'</p>'
+ h+='<div class="row"><input id="uid" type="number" min="1" placeholder="用户编号">'+button('查看用户',"person(+$('uid').value)")+'</div><h3>最近动态</h3>'
+ for(const v of await api('me/feed'))h+='<p>'+userBtn(v.user_id,v.nickname)+'　'+openFilm(v.film_id,v.title)+'　'+(v.stars?v.stars+' 星':'')+' '+esc(v.body)+'</p>'
+ display(h)
+}
+session();search()
+</script></html>

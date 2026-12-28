@@ -1,0 +1,1316 @@
+{
+  "version": "14.24",
+  "schema_sha256": "1d17411bb4006a92b33a586cbc23c938b887d4b09f7fa1abfac823e222e9aad6",
+  "snapshot_sha256": "6f0f742521e05abf632aaceac6428af2d4a93528d426039ab55857c16e987e73",
+  "columns": [
+    [
+      "film",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "film",
+      "source_site",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "source_id",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "source_url",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "fetched_at",
+      "timestamp with time zone",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "title",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "release_year",
+      "smallint",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "synopsis",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film",
+      "source_score",
+      "numeric",
+      false,
+      "",
+      null
+    ],
+    [
+      "film_director",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_director",
+      "ordinal",
+      "smallint",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_director",
+      "director_name",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "tag",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "tag",
+      "name",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_tag",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_tag",
+      "tag_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_comment",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_comment",
+      "ordinal",
+      "smallint",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_comment",
+      "excerpt",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_comment",
+      "source_url",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_comment",
+      "fetched_at",
+      "timestamp with time zone",
+      true,
+      "",
+      null
+    ],
+    [
+      "app_user",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "app_user",
+      "username",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "app_user",
+      "nickname",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "app_user",
+      "password_hash",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "app_user",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "auth_session",
+      "token_hash",
+      "bytea",
+      true,
+      "",
+      null
+    ],
+    [
+      "auth_session",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "auth_session",
+      "expires_at",
+      "timestamp with time zone",
+      true,
+      "",
+      null
+    ],
+    [
+      "rating",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "rating",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "rating",
+      "stars",
+      "numeric",
+      true,
+      "",
+      null
+    ],
+    [
+      "rating",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "rating",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "review",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "review",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "review",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "review",
+      "body",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "review",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "review",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "review_like",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "review_like",
+      "review_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "watch_mark",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "watch_mark",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "watch_mark",
+      "state",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "watch_mark",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "film_list",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "film_list",
+      "owner_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_list",
+      "name",
+      "required_text",
+      true,
+      "",
+      null
+    ],
+    [
+      "film_list",
+      "description",
+      "text",
+      true,
+      "",
+      "''::text"
+    ],
+    [
+      "film_list",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "list_item",
+      "list_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "list_item",
+      "film_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "list_item",
+      "reason",
+      "text",
+      true,
+      "",
+      "''::text"
+    ],
+    [
+      "list_item",
+      "added_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ],
+    [
+      "follow",
+      "follower_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "follow",
+      "followee_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "follow",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "now()"
+    ]
+  ],
+  "constraints": [
+    [
+      "app_user",
+      "c",
+      "app_user_username_check",
+      "CHECK ((username ~ '^[a-z][a-z0-9_]{2,31}$'::text))"
+    ],
+    [
+      "app_user",
+      "p",
+      "app_user_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "app_user",
+      "u",
+      "app_user_username_key",
+      "UNIQUE (username)"
+    ],
+    [
+      "auth_session",
+      "c",
+      "auth_session_token_hash_check",
+      "CHECK ((octet_length(token_hash) = 32))"
+    ],
+    [
+      "auth_session",
+      "f",
+      "auth_session_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES app_user(id) ON DELETE CASCADE"
+    ],
+    [
+      "auth_session",
+      "p",
+      "auth_session_pkey",
+      "PRIMARY KEY (token_hash)"
+    ],
+    [
+      "film",
+      "c",
+      "film_check",
+      "CHECK ((((source_site)::text = 'douban'::text) AND (source_score IS NOT NULL)))"
+    ],
+    [
+      "film",
+      "c",
+      "film_release_year_check",
+      "CHECK (((release_year >= 1) AND (release_year <= 9999)))"
+    ],
+    [
+      "film",
+      "c",
+      "film_source_score_check",
+      "CHECK (((source_score >= (0)::numeric) AND (source_score <= (10)::numeric)))"
+    ],
+    [
+      "film",
+      "p",
+      "film_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "film",
+      "u",
+      "film_source_site_source_id_key",
+      "UNIQUE (source_site, source_id)"
+    ],
+    [
+      "film_director",
+      "c",
+      "film_director_ordinal_check",
+      "CHECK ((ordinal > 0))"
+    ],
+    [
+      "film_director",
+      "f",
+      "film_director_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE"
+    ],
+    [
+      "film_director",
+      "p",
+      "film_director_pkey",
+      "PRIMARY KEY (film_id, ordinal)"
+    ],
+    [
+      "film_list",
+      "f",
+      "film_list_owner_id_fkey",
+      "FOREIGN KEY (owner_id) REFERENCES app_user(id)"
+    ],
+    [
+      "film_list",
+      "p",
+      "film_list_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "film_tag",
+      "f",
+      "film_tag_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE"
+    ],
+    [
+      "film_tag",
+      "f",
+      "film_tag_tag_id_fkey",
+      "FOREIGN KEY (tag_id) REFERENCES tag(id)"
+    ],
+    [
+      "film_tag",
+      "p",
+      "film_tag_pkey",
+      "PRIMARY KEY (film_id, tag_id)"
+    ],
+    [
+      "follow",
+      "c",
+      "follow_check",
+      "CHECK ((follower_id <> followee_id))"
+    ],
+    [
+      "follow",
+      "f",
+      "follow_followee_id_fkey",
+      "FOREIGN KEY (followee_id) REFERENCES app_user(id)"
+    ],
+    [
+      "follow",
+      "f",
+      "follow_follower_id_fkey",
+      "FOREIGN KEY (follower_id) REFERENCES app_user(id)"
+    ],
+    [
+      "follow",
+      "p",
+      "follow_pkey",
+      "PRIMARY KEY (follower_id, followee_id)"
+    ],
+    [
+      "list_item",
+      "f",
+      "list_item_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id)"
+    ],
+    [
+      "list_item",
+      "f",
+      "list_item_list_id_fkey",
+      "FOREIGN KEY (list_id) REFERENCES film_list(id) ON DELETE CASCADE"
+    ],
+    [
+      "list_item",
+      "p",
+      "list_item_pkey",
+      "PRIMARY KEY (list_id, film_id)"
+    ],
+    [
+      "rating",
+      "c",
+      "rating_stars_check",
+      "CHECK ((((stars >= (1)::numeric) AND (stars <= (5)::numeric)) AND (stars = trunc(stars))))"
+    ],
+    [
+      "rating",
+      "f",
+      "rating_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id)"
+    ],
+    [
+      "rating",
+      "f",
+      "rating_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES app_user(id)"
+    ],
+    [
+      "rating",
+      "p",
+      "rating_pkey",
+      "PRIMARY KEY (user_id, film_id)"
+    ],
+    [
+      "required_text",
+      "c",
+      "required_text_check",
+      "CHECK ((VALUE ~ '[^[:space:]　]'::text))"
+    ],
+    [
+      "review",
+      "f",
+      "review_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id)"
+    ],
+    [
+      "review",
+      "f",
+      "review_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES app_user(id)"
+    ],
+    [
+      "review",
+      "p",
+      "review_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "review",
+      "u",
+      "review_user_id_film_id_key",
+      "UNIQUE (user_id, film_id)"
+    ],
+    [
+      "review_like",
+      "f",
+      "review_like_review_id_fkey",
+      "FOREIGN KEY (review_id) REFERENCES review(id) ON DELETE CASCADE"
+    ],
+    [
+      "review_like",
+      "f",
+      "review_like_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES app_user(id)"
+    ],
+    [
+      "review_like",
+      "p",
+      "review_like_pkey",
+      "PRIMARY KEY (user_id, review_id)"
+    ],
+    [
+      "source_comment",
+      "c",
+      "source_comment_ordinal_check",
+      "CHECK ((ordinal > 0))"
+    ],
+    [
+      "source_comment",
+      "f",
+      "source_comment_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE"
+    ],
+    [
+      "source_comment",
+      "p",
+      "source_comment_pkey",
+      "PRIMARY KEY (film_id, ordinal)"
+    ],
+    [
+      "tag",
+      "c",
+      "tag_name_check",
+      "CHECK (((name)::text = btrim((name)::text)))"
+    ],
+    [
+      "tag",
+      "p",
+      "tag_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "tag",
+      "u",
+      "tag_name_key",
+      "UNIQUE (name)"
+    ],
+    [
+      "watch_mark",
+      "c",
+      "watch_mark_state_check",
+      "CHECK ((state = ANY (ARRAY['wish'::text, 'watching'::text, 'watched'::text])))"
+    ],
+    [
+      "watch_mark",
+      "f",
+      "watch_mark_film_id_fkey",
+      "FOREIGN KEY (film_id) REFERENCES film(id)"
+    ],
+    [
+      "watch_mark",
+      "f",
+      "watch_mark_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES app_user(id)"
+    ],
+    [
+      "watch_mark",
+      "p",
+      "watch_mark_pkey",
+      "PRIMARY KEY (user_id, film_id)"
+    ]
+  ],
+  "foreign_keys": [
+    [
+      "auth_session",
+      "user_id",
+      "app_user",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "film_director",
+      "film_id",
+      "film",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "film_list",
+      "owner_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "film_tag",
+      "film_id",
+      "film",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "film_tag",
+      "tag_id",
+      "tag",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "follow",
+      "followee_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "follow",
+      "follower_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "list_item",
+      "film_id",
+      "film",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "list_item",
+      "list_id",
+      "film_list",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "rating",
+      "film_id",
+      "film",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "rating",
+      "user_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "review",
+      "film_id",
+      "film",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "review",
+      "user_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "review_like",
+      "review_id",
+      "review",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "review_like",
+      "user_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "source_comment",
+      "film_id",
+      "film",
+      "id",
+      "c",
+      "a"
+    ],
+    [
+      "watch_mark",
+      "film_id",
+      "film",
+      "id",
+      "a",
+      "a"
+    ],
+    [
+      "watch_mark",
+      "user_id",
+      "app_user",
+      "id",
+      "a",
+      "a"
+    ]
+  ],
+  "indexes": [
+    [
+      "app_user",
+      "app_user_pkey",
+      "CREATE UNIQUE INDEX app_user_pkey ON public.app_user USING btree (id)"
+    ],
+    [
+      "app_user",
+      "app_user_username_key",
+      "CREATE UNIQUE INDEX app_user_username_key ON public.app_user USING btree (username)"
+    ],
+    [
+      "auth_session",
+      "auth_session_pkey",
+      "CREATE UNIQUE INDEX auth_session_pkey ON public.auth_session USING btree (token_hash)"
+    ],
+    [
+      "auth_session",
+      "user_sessions",
+      "CREATE INDEX user_sessions ON public.auth_session USING btree (user_id)"
+    ],
+    [
+      "film",
+      "film_pkey",
+      "CREATE UNIQUE INDEX film_pkey ON public.film USING btree (id)"
+    ],
+    [
+      "film",
+      "film_source_site_source_id_key",
+      "CREATE UNIQUE INDEX film_source_site_source_id_key ON public.film USING btree (source_site, source_id)"
+    ],
+    [
+      "film",
+      "film_title",
+      "CREATE INDEX film_title ON public.film USING btree (title)"
+    ],
+    [
+      "film_director",
+      "film_director_pkey",
+      "CREATE UNIQUE INDEX film_director_pkey ON public.film_director USING btree (film_id, ordinal)"
+    ],
+    [
+      "film_list",
+      "film_list_pkey",
+      "CREATE UNIQUE INDEX film_list_pkey ON public.film_list USING btree (id)"
+    ],
+    [
+      "film_list",
+      "user_lists",
+      "CREATE INDEX user_lists ON public.film_list USING btree (owner_id)"
+    ],
+    [
+      "film_tag",
+      "film_tag_pkey",
+      "CREATE UNIQUE INDEX film_tag_pkey ON public.film_tag USING btree (film_id, tag_id)"
+    ],
+    [
+      "film_tag",
+      "tag_reverse",
+      "CREATE INDEX tag_reverse ON public.film_tag USING btree (tag_id, film_id)"
+    ],
+    [
+      "follow",
+      "follow_pkey",
+      "CREATE UNIQUE INDEX follow_pkey ON public.follow USING btree (follower_id, followee_id)"
+    ],
+    [
+      "follow",
+      "user_fans",
+      "CREATE INDEX user_fans ON public.follow USING btree (followee_id, follower_id)"
+    ],
+    [
+      "list_item",
+      "list_item_pkey",
+      "CREATE UNIQUE INDEX list_item_pkey ON public.list_item USING btree (list_id, film_id)"
+    ],
+    [
+      "rating",
+      "film_votes",
+      "CREATE INDEX film_votes ON public.rating USING btree (film_id, stars)"
+    ],
+    [
+      "rating",
+      "rating_pkey",
+      "CREATE UNIQUE INDEX rating_pkey ON public.rating USING btree (user_id, film_id)"
+    ],
+    [
+      "rating",
+      "recent_ratings",
+      "CREATE INDEX recent_ratings ON public.rating USING btree (user_id, created_at DESC)"
+    ],
+    [
+      "review",
+      "film_reviews",
+      "CREATE INDEX film_reviews ON public.review USING btree (film_id, created_at DESC, id DESC)"
+    ],
+    [
+      "review",
+      "recent_reviews",
+      "CREATE INDEX recent_reviews ON public.review USING btree (user_id, created_at DESC)"
+    ],
+    [
+      "review",
+      "review_pkey",
+      "CREATE UNIQUE INDEX review_pkey ON public.review USING btree (id)"
+    ],
+    [
+      "review",
+      "review_user_id_film_id_key",
+      "CREATE UNIQUE INDEX review_user_id_film_id_key ON public.review USING btree (user_id, film_id)"
+    ],
+    [
+      "review_like",
+      "review_like_pkey",
+      "CREATE UNIQUE INDEX review_like_pkey ON public.review_like USING btree (user_id, review_id)"
+    ],
+    [
+      "review_like",
+      "review_votes",
+      "CREATE INDEX review_votes ON public.review_like USING btree (review_id)"
+    ],
+    [
+      "source_comment",
+      "source_comment_pkey",
+      "CREATE UNIQUE INDEX source_comment_pkey ON public.source_comment USING btree (film_id, ordinal)"
+    ],
+    [
+      "tag",
+      "tag_name_key",
+      "CREATE UNIQUE INDEX tag_name_key ON public.tag USING btree (name)"
+    ],
+    [
+      "tag",
+      "tag_pkey",
+      "CREATE UNIQUE INDEX tag_pkey ON public.tag USING btree (id)"
+    ],
+    [
+      "watch_mark",
+      "watch_mark_pkey",
+      "CREATE UNIQUE INDEX watch_mark_pkey ON public.watch_mark USING btree (user_id, film_id)"
+    ]
+  ],
+  "views": [
+    [
+      "feed_card"
+    ],
+    [
+      "film_card"
+    ],
+    [
+      "film_stats"
+    ]
+  ],
+  "triggers": [
+    [
+      "fixed_author",
+      "CREATE TRIGGER fixed_author BEFORE UPDATE OF user_id ON public.review FOR EACH ROW EXECUTE FUNCTION check_review_actor()"
+    ],
+    [
+      "other_author",
+      "CREATE TRIGGER other_author BEFORE INSERT OR UPDATE ON public.review_like FOR EACH ROW EXECUTE FUNCTION check_review_actor()"
+    ]
+  ],
+  "counts": {
+    "film": 10,
+    "tag": 14,
+    "film_tag": 30,
+    "film_director": 10,
+    "source_comment": 20,
+    "rating": 0,
+    "review": 0
+  },
+  "plans": {
+    "exact": {
+      "Node Type": "Seq Scan",
+      "Relation Name": "film",
+      "Actual Rows": 1,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 2,
+      "Shared Read Blocks": 0,
+      "Plans": []
+    },
+    "substring": {
+      "Node Type": "Seq Scan",
+      "Relation Name": "film",
+      "Actual Rows": 1,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 2,
+      "Shared Read Blocks": 0,
+      "Plans": []
+    },
+    "tag": {
+      "Node Type": "Hash Join",
+      "Actual Rows": 10,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 2,
+      "Shared Read Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "film_tag",
+          "Actual Rows": 30,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 1,
+          "Shared Read Blocks": 0,
+          "Plans": []
+        },
+        {
+          "Node Type": "Hash",
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 1,
+          "Shared Read Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Relation Name": "tag",
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 1,
+              "Shared Read Blocks": 0,
+              "Plans": []
+            }
+          ]
+        }
+      ]
+    },
+    "rank": {
+      "Node Type": "Sort",
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 2,
+      "Shared Read Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Subquery Scan",
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Hash Join",
+              "Actual Rows": 0,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Relation Name": "film",
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Shared Hit Blocks": 2,
+                  "Shared Read Blocks": 0,
+                  "Plans": []
+                },
+                {
+                  "Node Type": "Hash",
+                  "Actual Rows": 0,
+                  "Actual Loops": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Subquery Scan",
+                      "Actual Rows": 0,
+                      "Actual Loops": 1,
+                      "Shared Hit Blocks": 0,
+                      "Shared Read Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Aggregate",
+                          "Actual Rows": 0,
+                          "Actual Loops": 1,
+                          "Shared Hit Blocks": 0,
+                          "Shared Read Blocks": 0,
+                          "Plans": [
+                            {
+                              "Node Type": "Seq Scan",
+                              "Relation Name": "rating",
+                              "Actual Rows": 0,
+                              "Actual Loops": 1,
+                              "Shared Hit Blocks": 0,
+                              "Shared Read Blocks": 0,
+                              "Plans": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "username": [
+      "23505",
+      "app_user_username_key"
+    ],
+    "missing_title": [
+      "23502",
+      null
+    ],
+    "missing_score": [
+      "23514",
+      "film_check"
+    ],
+    "blank_tag": [
+      "23514",
+      "required_text_check"
+    ],
+    "missing_parent": [
+      "23503",
+      "rating_film_id_fkey"
+    ],
+    "stars_0": [
+      "23514",
+      "rating_stars_check"
+    ],
+    "stars_4.5": [
+      "23514",
+      "rating_stars_check"
+    ],
+    "stars_6": [
+      "23514",
+      "rating_stars_check"
+    ],
+    "duplicate_vote": [
+      "23505",
+      "rating_pkey"
+    ],
+    "self_follow": [
+      "23514",
+      "follow_check"
+    ],
+    "duplicate_follow": [
+      "23505",
+      "follow_pkey"
+    ],
+    "self_like": [
+      "23514",
+      null
+    ],
+    "duplicate_like": [
+      "23505",
+      "review_like_pkey"
+    ],
+    "author_change": [
+      "23514",
+      null
+    ]
+  },
+  "cascade": true,
+  "stats": [
+    [
+      "insert",
+      2,
+      "4.00",
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    [
+      "edit",
+      2,
+      "4.50",
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    [
+      "withdraw",
+      1,
+      "4.00",
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    [
+      "clear",
+      0,
+      null,
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  ]
+}

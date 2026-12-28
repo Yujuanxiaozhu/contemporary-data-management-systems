@@ -1,0 +1,9 @@
+Excerpt from local run. Identifiers and environment details omitted.
+PASS list contains one real imported film
+PASS title + genre joint filter
+PASS nonmatching genre excluded
+PASS source synopsis and source score read back
+PASS original short previews read back
+PASS source reviews/ratings separate from local votes
+PASS zero-local-vote film excluded from community ranking
+REAL DATA API 7/7; actual one-film sample, no synthetic business data

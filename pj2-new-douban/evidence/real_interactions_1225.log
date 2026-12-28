@@ -1,0 +1,37 @@
+Excerpt from local run. Identifiers and environment details omitted.
+PASS real film IDs match captured snapshot
+PASS initial score and reviews contain only genuine imported source records
+PASS empty local ranking excludes films with no votes
+PASS anonymous private profile denied
+PASS register, duplicate-name rejection, wrong-password rejection, login and profile
+PASS logged-in initial personal interaction history is empty
+PASS watch mark wish is a single current record
+PASS watch mark watching is a single current record
+PASS watch mark watched is a single current record
+PASS watch mark removed
+PASS five malformed rating cases leave source film unvoted
+PASS anonymous rating write denied
+PASS atomic evaluation and duplicate rating rejection
+PASS two test votes yield exact mean/count/distribution equal to hand check
+PASS rated genuine film present in ranking
+PASS rating update recalculates rather than adding a second vote
+PASS review author-specific update/delete and valid edit
+PASS self-like and duplicate like rejected; exact visible like count
+PASS unlike decreases visible count
+PASS directed follow relation, self and duplicate rejection
+PASS following feed combines live rating and review without duplicate item
+PASS list creation, public viewing, owner write and duplicate rejection
+PASS only list owner can remove film
+PASS list deletion leaves genuine film intact
+PASS rating withdrawal preserves author review and recalculates aggregate
+PASS feed keeps remaining review when rating withdrawn
+PASS combined rating+duplicate-review rolls back without extra rating
+PASS all votes withdrawn; film leaves ranking and histogram resets
+PASS review deletion cascades likes and removes feed item
+PASS unfollow clears both directions
+PASS concurrent duplicate API rating yields one 201 and one 409
+PASS genuine source score, synopsis and original short reviews unchanged
+PASS all test votes and reviews have been withdrawn
+PASS logout invalidates session
+PASS second session also invalidated
+{"genuine_films": 1, "genuine_source_reviews": 2, "passed": 35, "skipped": ["multi-film membership and inter-film ranking need at least two genuine films"], "scope": "local isolated actual API/database test traffic only; no test data exported"}

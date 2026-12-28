@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2184" height="1390" viewBox="0 0 2184 1390" role="img" aria-label="新豆瓣系统十四表实体关系图"><title>新豆瓣系统 · PostgreSQL 实体关系图</title>
+<rect x="0" y="0" width="2184" height="1390" rx="0" fill="#f6f9fb" stroke="none" stroke-width="1.6"/>
+<text x="42" y="62" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="38" font-weight="700" text-anchor="start">新豆瓣系统  /  实体关系图</text>
+<text x="44" y="107" fill="#475f72" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="start">PostgreSQL     ·     14 张表     /     58 个字段     /     18 条外键</text>
+<rect x="1370" y="65" width="21" height="21" rx="4" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="1404" y="84" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">影片与来源</text>
+<rect x="1631" y="65" width="21" height="21" rx="4" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="1665" y="84" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">用户互动</text>
+<rect x="1892" y="65" width="21" height="21" rx="4" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<text x="1926" y="84" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">账号与关注</text>
+<rect x="42" y="137" width="2101" height="2" rx="0" fill="#d5e0e7" stroke="none" stroke-width="1.6"/>
+<g id="table-film">
+<rect x="452" y="450" width="316" height="358" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="452" y="450" width="316" height="54" rx="10" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<rect x="452" y="475" width="316" height="29" rx="0" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="466" y="485" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">film</text>
+<text x="755" y="484" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">影片</text>
+<text x="466" y="535" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">id</text>
+<text x="754" y="534" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="453" y="544" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="466" y="567" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">source_site</text>
+<text x="754" y="566" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U1</text>
+<text x="466" y="599" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">source_id</text>
+<text x="754" y="598" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U2</text>
+<rect x="453" y="608" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="466" y="631" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">source_url</text>
+<text x="754" y="630" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="466" y="663" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">fetched_at</text>
+<text x="754" y="662" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="453" y="672" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="466" y="695" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">title</text>
+<text x="754" y="694" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="466" y="727" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">release_year</text>
+<text x="754" y="726" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="453" y="736" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="466" y="759" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">synopsis</text>
+<text x="754" y="758" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="466" y="791" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">source_score</text>
+<text x="754" y="790" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-tag">
+<rect x="59" y="186" width="316" height="134" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="59" y="186" width="316" height="54" rx="10" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<rect x="59" y="211" width="316" height="29" rx="0" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="73" y="221" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">tag</text>
+<text x="362" y="220" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">标签</text>
+<text x="73" y="271" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">id</text>
+<text x="361" y="270" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="60" y="280" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="73" y="303" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">name</text>
+<text x="361" y="302" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U</text>
+</g>
+<g id="table-film_tag">
+<rect x="59" y="437" width="316" height="134" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="59" y="437" width="316" height="54" rx="10" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<rect x="59" y="462" width="316" height="29" rx="0" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="73" y="472" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">film_tag</text>
+<text x="362" y="471" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">影片标签</text>
+<text x="73" y="522" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="361" y="521" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="60" y="531" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="73" y="554" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">tag_id</text>
+<text x="361" y="553" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+</g>
+<g id="table-film_director">
+<rect x="42" y="690" width="316" height="166" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="42" y="690" width="316" height="54" rx="10" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<rect x="42" y="715" width="316" height="29" rx="0" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="56" y="725" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">film_director</text>
+<text x="345" y="724" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">导演署名</text>
+<text x="56" y="775" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="344" y="774" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="43" y="784" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="56" y="807" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">ordinal</text>
+<text x="344" y="806" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2</text>
+<text x="56" y="839" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">director_name</text>
+<text x="344" y="838" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-source_comment">
+<rect x="42" y="981" width="316" height="230" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="42" y="981" width="316" height="54" rx="10" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<rect x="42" y="1006" width="316" height="29" rx="0" fill="#106b60" stroke="none" stroke-width="1.6"/>
+<text x="56" y="1016" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">source_comment</text>
+<text x="345" y="1015" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">来源短评</text>
+<text x="56" y="1066" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="344" y="1065" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="43" y="1075" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="56" y="1098" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">ordinal</text>
+<text x="344" y="1097" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2</text>
+<text x="56" y="1130" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">excerpt</text>
+<text x="344" y="1129" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="43" y="1139" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="56" y="1162" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">source_url</text>
+<text x="344" y="1161" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="56" y="1194" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">fetched_at</text>
+<text x="344" y="1193" fill="#106b60" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-rating">
+<rect x="907" y="180" width="316" height="230" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="907" y="180" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="907" y="205" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="921" y="215" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">rating</text>
+<text x="1210" y="214" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">评分</text>
+<text x="921" y="265" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">user_id</text>
+<text x="1209" y="264" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="908" y="274" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="297" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="1209" y="296" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+<text x="921" y="329" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">stars</text>
+<text x="1209" y="328" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="908" y="338" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="361" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">created_at</text>
+<text x="1209" y="360" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="921" y="393" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1209" y="392" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-watch_mark">
+<rect x="907" y="489" width="316" height="198" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="907" y="489" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="907" y="514" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="921" y="524" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">watch_mark</text>
+<text x="1210" y="523" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">观看状态</text>
+<text x="921" y="574" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">user_id</text>
+<text x="1209" y="573" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="908" y="583" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="606" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="1209" y="605" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+<text x="921" y="638" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">state</text>
+<text x="1209" y="637" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="908" y="647" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="670" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1209" y="669" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-review">
+<rect x="907" y="766" width="316" height="262" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="907" y="766" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="907" y="791" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="921" y="801" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">review</text>
+<text x="1210" y="800" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">站内短评</text>
+<text x="921" y="851" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">id</text>
+<text x="1209" y="850" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="908" y="860" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="883" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">user_id</text>
+<text x="1209" y="882" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U1 · F</text>
+<text x="921" y="915" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="1209" y="914" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U2 · F</text>
+<rect x="908" y="924" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="947" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">body</text>
+<text x="1209" y="946" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="921" y="979" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">created_at</text>
+<text x="1209" y="978" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="908" y="988" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="1011" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1209" y="1010" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-list_item">
+<rect x="907" y="1110" width="316" height="198" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="907" y="1110" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="907" y="1135" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="921" y="1145" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">list_item</text>
+<text x="1210" y="1144" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">片单成员</text>
+<text x="921" y="1195" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">list_id</text>
+<text x="1209" y="1194" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="908" y="1204" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="1227" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">film_id</text>
+<text x="1209" y="1226" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+<text x="921" y="1259" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">reason</text>
+<text x="1209" y="1258" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="908" y="1268" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="921" y="1291" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">added_at</text>
+<text x="1209" y="1290" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-app_user">
+<rect x="1370" y="451" width="316" height="230" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="1370" y="451" width="316" height="54" rx="10" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<rect x="1370" y="476" width="316" height="29" rx="0" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="486" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">app_user</text>
+<text x="1673" y="485" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">用户</text>
+<text x="1384" y="536" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">id</text>
+<text x="1672" y="535" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="1371" y="545" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="568" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">username</text>
+<text x="1672" y="567" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">U</text>
+<text x="1384" y="600" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">nickname</text>
+<text x="1672" y="599" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="1371" y="609" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="632" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">password_hash</text>
+<text x="1672" y="631" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="1384" y="664" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">created_at</text>
+<text x="1672" y="663" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-review_like">
+<rect x="1370" y="854" width="316" height="134" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="1370" y="854" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="1370" y="879" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="889" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">review_like</text>
+<text x="1673" y="888" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">点赞</text>
+<text x="1384" y="939" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">user_id</text>
+<text x="1672" y="938" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="1371" y="948" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="971" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">review_id</text>
+<text x="1672" y="970" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+</g>
+<g id="table-film_list">
+<rect x="1370" y="1110" width="316" height="230" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="1370" y="1110" width="316" height="54" rx="10" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<rect x="1370" y="1135" width="316" height="29" rx="0" fill="#215c98" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="1145" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">film_list</text>
+<text x="1673" y="1144" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">片单</text>
+<text x="1384" y="1195" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">id</text>
+<text x="1672" y="1194" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="1371" y="1204" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="1227" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">owner_id</text>
+<text x="1672" y="1226" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">F</text>
+<text x="1384" y="1259" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">name</text>
+<text x="1672" y="1258" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<rect x="1371" y="1268" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1384" y="1291" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">description</text>
+<text x="1672" y="1290" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+<text x="1384" y="1323" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">created_at</text>
+<text x="1672" y="1322" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-auth_session">
+<rect x="1827" y="180" width="316" height="166" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="1827" y="180" width="316" height="54" rx="10" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<rect x="1827" y="205" width="316" height="29" rx="0" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<text x="1841" y="215" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">auth_session</text>
+<text x="2130" y="214" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">会话</text>
+<text x="1841" y="265" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">token_hash</text>
+<text x="2129" y="264" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P</text>
+<rect x="1828" y="274" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1841" y="297" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">user_id</text>
+<text x="2129" y="296" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">F</text>
+<text x="1841" y="329" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">expires_at</text>
+<text x="2129" y="328" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="table-follow">
+<rect x="1827" y="486" width="316" height="166" rx="11" fill="white" stroke="#b9cbd6" stroke-width="1.6"/>
+<rect x="1827" y="486" width="316" height="54" rx="10" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<rect x="1827" y="511" width="316" height="29" rx="0" fill="#694f91" stroke="none" stroke-width="1.6"/>
+<text x="1841" y="521" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="start">follow</text>
+<text x="2130" y="520" fill="white" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="end">关注</text>
+<text x="1841" y="571" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">follower_id</text>
+<text x="2129" y="570" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P1 · F</text>
+<rect x="1828" y="580" width="314" height="32" rx="0" fill="#edf3f7" stroke="none" stroke-width="1.6"/>
+<text x="1841" y="603" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">followee_id</text>
+<text x="2129" y="602" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end">P2 · F</text>
+<text x="1841" y="635" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">created_at</text>
+<text x="2129" y="634" fill="#694f91" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="end"></text>
+</g>
+<g id="fk-film_tag-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>film_tag.film_id → film.id</title>
+<polyline points="452,508 411,508 411,515 375,515"/>
+<g transform="translate(452,508) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(375,515) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-film_director-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>film_director.film_id → film.id</title>
+<polyline points="452,624 411,624 411,768 358,768"/>
+<g transform="translate(452,624) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(358,768) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-source_comment-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>source_comment.film_id → film.id</title>
+<polyline points="452,747 411,747 411,1059 358,1059"/>
+<g transform="translate(452,747) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(358,1059) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-film_tag-tag_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>film_tag.tag_id → tag.id</title>
+<polyline points="59,264 16,264 16,547 59,547"/>
+<g transform="translate(59,264) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(59,547) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-rating-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>rating.film_id → film.id</title>
+<polyline points="768,515 812,515 812,290 907,290"/>
+<g transform="translate(768,515) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(907,290) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-watch_mark-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>watch_mark.film_id → film.id</title>
+<polyline points="768,605 850,605 850,599 907,599"/>
+<g transform="translate(768,605) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(907,599) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-review-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>review.film_id → film.id</title>
+<polyline points="768,683 850,683 850,908 907,908"/>
+<g transform="translate(768,683) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(907,908) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-list_item-film_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>list_item.film_id → film.id</title>
+<polyline points="768,772 812,772 812,1220 907,1220"/>
+<g transform="translate(768,772) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(907,1220) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-rating-user_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>rating.user_id → app_user.id</title>
+<polyline points="1370,522 1310,522 1310,258 1223,258"/>
+<g transform="translate(1370,522) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1223,258) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-watch_mark-user_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>watch_mark.user_id → app_user.id</title>
+<polyline points="1370,594 1282,594 1282,567 1223,567"/>
+<g transform="translate(1370,594) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1223,567) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-review-user_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>review.user_id → app_user.id</title>
+<polyline points="1370,657 1310,657 1310,876 1223,876"/>
+<g transform="translate(1370,657) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1223,876) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-review_like-review_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>review_like.review_id → review.id</title>
+<polyline points="1223,968 1290,968 1290,964 1370,964"/>
+<g transform="translate(1223,968) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1370,964) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-review_like-user_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>review_like.user_id → app_user.id</title>
+<polyline points="1528,681 1528,810 1332,810 1332,932 1370,932"/>
+<g transform="translate(1528,681) rotate(90)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1370,932) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-list_item-list_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>list_item.list_id → film_list.id</title>
+<polyline points="1370,1188 1300,1188 1300,1188 1223,1188"/>
+<g transform="translate(1370,1188) rotate(180)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1223,1188) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-film_list-owner_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>film_list.owner_id → app_user.id</title>
+<polyline points="1686,656 1747,656 1747,1220 1686,1220"/>
+<g transform="translate(1686,656) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1686,1220) rotate(0)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-auth_session-user_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>auth_session.user_id → app_user.id</title>
+<polyline points="1686,495 1747,495 1747,290 1827,290"/>
+<g transform="translate(1686,495) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1827,290) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-follow-follower_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>follow.follower_id → app_user.id</title>
+<polyline points="1686,547 1778,547 1778,564 1827,564"/>
+<g transform="translate(1686,547) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1827,564) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<g id="fk-follow-followee_id" stroke="#506c80" fill="none" stroke-width="2.3"><title>follow.followee_id → app_user.id</title>
+<polyline points="1686,606 1750,606 1750,596 1827,596"/>
+<g transform="translate(1686,606) rotate(0)">
+<path d="M9,-8 V8 M16,-8 V8"/>
+</g>
+<g transform="translate(1827,596) rotate(180)">
+<path d="M1,-9 L17,0 L1,9"/><circle cx="24" cy="0" r="6" fill="#f6f9fb"/>
+</g>
+</g>
+<rect x="1827" y="803" width="316" height="447" rx="12" fill="#eaf0f5" stroke="none" stroke-width="1.6"/>
+<text x="1850" y="852" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start">读图说明</text>
+<text x="1850" y="903" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start">P</text>
+<text x="1924" y="903" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">主键</text>
+<text x="1850" y="942" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start">F</text>
+<text x="1924" y="942" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">外键</text>
+<text x="1850" y="981" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start">U</text>
+<text x="1924" y="981" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">唯一约束</text>
+<text x="1850" y="1020" fill="#215c98" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start">1 / 2</text>
+<text x="1924" y="1020" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">组合键内的列序</text>
+<text x="1850" y="1086" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">双竖线端为一个父行（id）</text>
+<text x="1850" y="1121" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">圆圈与叉端为零到多个子行</text>
+<text x="1850" y="1179" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">关注表的两条线分别指向</text>
+<text x="1850" y="1213" fill="#142f44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">发起者与被关注者。</text>
+</svg>
