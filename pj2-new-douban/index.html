@@ -11,7 +11,14 @@ small{color:#64746d}header small{color:#c6ddd2}button,input,select,textarea{font
 button{cursor:pointer;background:#e6efe7;border-color:transparent;color:#19493a}button:hover{border-color:#258562}
 .primary{color:white;background:#17604d}.light{color:#133e35;background:#f4cb79}header input{color:#153c33;width:152px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(335px,1.5fr);gap:26px}
+[hidden]{display:none!important}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+#cards.ranked{display:block;max-width:540px}
+#detail,#backbar{max-width:800px;margin-inline:auto}
+#evaluation{background:#f4f8f4;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+#evaluation .row,#evaluation #stars{margin:0}
+#evaluation textarea{min-height:74px}
+#msg:empty{display:none}
 article,.panel{background:white;border:1px solid #dde2d9;border-radius:12px;padding:18px;margin:0 0 12px;overflow-wrap:anywhere}
 article.active{border-color:#1c7658;box-shadow:inset 4px 0 #1c7658}
 .link{border:0;background:none;padding:0;text-align:left;font-weight:bold;font-size:18px;color:#116247}
@@ -21,7 +28,7 @@ article.active{border-color:#1c7658;box-shadow:inset 4px 0 #1c7658}
 hr{border:0;border-top:1px solid #e3e9e2;margin:18px 0}textarea{width:100%;resize:vertical}
 #msg{min-height:26px;color:#943613}#account{margin-left:auto}
 summary{cursor:pointer}a{color:inherit}
-@media(max-width:760px){.grid{display:block}main,.wrap{padding:15px}header input{width:100%}#account{margin:0}}
+@media(max-width:760px){main,.wrap{padding:15px}header input{width:100%}#account{margin:0}}
 #stars{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:14px 0 6px}
 #choices{display:flex;gap:1px}
 #choices button{background:transparent;border:0;padding:0;width:40px;height:44px;font:34px/1 system-ui;color:#c8d3cf}
@@ -43,16 +50,17 @@ summary{cursor:pointer}a{color:inherit}
 <form class="row" id="search"><input id="q" placeholder="输入片名"><input id="tag" placeholder="标签，可用逗号分隔"><button class="primary">查询</button>
 <button type="button" onclick="resetFilms()">全部电影</button><button type="button" onclick="search(true)">站内高分榜</button></form>
 <div role="status" id="msg"></div>
-<div class="grid"><section><h2 id="heading"></h2><div id="cards"></div></section>
-<section id="detail" class="panel"></section></div>
+<section id="catalog"><h2 id="heading"></h2><div id="cards"></div></section>
+<div id="backbar" hidden><button class="row" onclick="backToList()">← 返回列表</button></div>
+<section id="detail" class="panel" hidden></section>
 </main>
 <script>
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const button=(text,action,style='')=>'<button class="'+style+'" onclick="'+action+'">'+esc(text)+'</button>'
-const openFilm=(id,title)=>button(title,'showFilm('+id+')','link')
+const openFilm=(id,title)=>button(title,'goFilm('+id+')','link')
 const userBtn=(id,name)=>button(name+' #'+id,'person('+id+')','tag')
-let token='', me=null, current=1, ranking=false
+let token='', me=null, current=null, ranking=false, view=0, query=0
 function notice(s){$('msg').textContent=s}
 window.onunhandledrejection=e=>{e.preventDefault();notice(e.reason.message)}
 async function api(path,method='GET',body){
@@ -77,11 +85,11 @@ async function sign(reg){
  $('password').value=''
  me=await api('me')
  session()
- await showFilm(current)
+ if(filmId())await showFilm(filmId());else listView()
 }
 async function out(){
  await api('logout','POST')
- token='';me=null;session();await showFilm(current)
+ token='';me=null;session();if(filmId())await showFilm(filmId());else listView()
 }
 function sourceLabel(site){
  const labels=new Map([['douban','豆瓣样例']])
@@ -89,24 +97,58 @@ function sourceLabel(site){
 }
 function average(f){return f.voters?Number(f.mean).toFixed(2)+' / 5 · '+f.voters+' 人':'暂无评分 · 0 人'}
 async function browse(rank=false){
+ const request=++query
  ranking=rank
  const p=new URLSearchParams({q:$('q').value})
  $('tag').value.split(/[,，]/).map(t=>t.trim()).filter(Boolean).forEach(t=>p.append('tag',t))
  const fs=await api(rank?'rankings':'films?'+p)
+ if(request!==query)return
+ $('cards').classList.toggle('ranked',rank)
  $('heading').textContent=(rank?'站内高分榜':'电影目录')+' · '+fs.length
- $('cards').innerHTML=fs.map(f=>'<article id="card'+f.id+'" class="'+(f.id===current?'active':'')+'"><div class="row">'+openFilm(f.id,f.title)+'<span class="score">'+average(f)+'</span></div><small>'+(sourceLabel(f.source_site)+' · ')+f.release_year+'　'+esc(f.directors.join(' / '))+'</small><div class="row">'+f.tags.map(t=>'<button class="tag" onclick="filterTag(this.textContent)">'+esc(t)+'</button>').join('')+'</div></article>').join('')||'<p>暂无符合条件的电影</p>'
+ $('cards').innerHTML=fs.map(f=>'<article id="card'+f.id+'" class="'+(f.id===current?'active':'')+'"><div class="row">'+openFilm(f.id,f.title)+'<span class="score">'+average(f)+'</span></div><small>'+(sourceLabel(f.source_site)+' · ')+f.release_year+'　'+esc(f.directors.join(' / '))+'</small><div class="row">'+f.tags.map(t=>'<button class="tag" onclick="filterTag(this.textContent)">'+esc(t)+'</button>').join('')+'</div></article>').join('')||(rank?'<p>发表第一票后，电影将进入榜单。</p>':'<p>暂无符合条件的电影，试试其他片名或标签。</p>')
  return fs
 }
+history.scrollRestoration='manual'
+const filmId=()=>Number(location.hash.match(/^#\/film\/(\d+)$/)?.[1]||0)
+function listView(y=0){
+ ++view
+ if(location.hash)history.replaceState(null,'',location.pathname)
+ $('catalog').hidden=$('search').hidden=false
+ $('detail').hidden=$('backbar').hidden=true
+ $('detail').replaceChildren()
+ document.title='新豆瓣 · 小放映室'
+ notice('')
+ window.scrollTo(0,y)
+}
+function goFilm(id){
+ if(!$('catalog').hidden)history.replaceState({y:scrollY},'')
+ history.pushState({fromList:true},'','#/film/'+id)
+ showFilm(id)
+}
+function backToList(){
+ if(history.state?.fromList)history.back()
+ else listView(history.state?.y||0)
+}
+window.onpopstate=()=>filmId()?showFilm(filmId()):listView(history.state?.y||0)
 async function search(rank=false){
- display('正在查询…')
- const fs=await browse(rank)
- if(fs.length)await showFilm(fs[0].id)
- else $('detail').textContent=rank?'发表第一票后，电影将进入榜单。':'试试其他片名或标签。'
+ listView()
+ await browse(rank)
 }
 function filterTag(t){$('tag').value=t;$('q').value='';return search()}
 function resetFilms(){$('q').value=$('tag').value='';return search()}
 $('search').onsubmit=e=>{e.preventDefault();search()}
-function display(html){$('detail').innerHTML=html}
+function display(html,film=false){
+ if(!film){
+  ++view
+  if(location.hash)history.replaceState(history.state,'','#community')
+  else history.replaceState({y:scrollY},'','#community')
+  document.title='我的社区 · 新豆瓣'
+ }
+ $('catalog').hidden=$('search').hidden=true
+ $('detail').hidden=$('backbar').hidden=false
+ $('detail').innerHTML=html
+ window.scrollTo(0,0)
+}
 function statsHTML(f){
  let h='<h3>站内　'+average(f)+'</h3>'
  for(let i=5;i>0;i--){
@@ -116,14 +158,19 @@ function statsHTML(f){
  return h
 }
 async function showFilm(id){
- display('正在读取电影…')
+ const ticket=++view
+ display('正在读取电影…',true)
  current=id
  const f=await api('films/'+id)
- if(token)me=await api('me')
+ if(ticket!==view)return
+ const profile=token?await api('me'):null
+ if(ticket!==view)return
+ me=profile
+ document.title=f.title+' · 新豆瓣'
  document.querySelectorAll('article').forEach(a=>a.classList.toggle('active',a.id==='card'+id))
  const mine=k=>me?.[k].find(x=>x.film_id===id)
  const rating=mine('ratings'),review=mine('reviews'),mark=mine('marks')
- let h='<h2>'+esc(f.title)+' · '+f.release_year+'</h2><p>导演　'+esc(f.directors.join(' / '))+'　 ·　'+esc(f.tags.join('、'))+'</p><p>'+esc(f.synopsis)+'</p><div id="stats">'+statsHTML(f)+'</div>'
+ let h='<h2>'+esc(f.title)+' · '+f.release_year+'</h2><!--evaluation--><p>导演　'+esc(f.directors.join(' / '))+'　 ·　'+esc(f.tags.join('、'))+'</p><p>'+esc(f.synopsis)+'</p><div id="stats">'+statsHTML(f)+'</div>'
   if(f.source_site==='douban'&&/^[1-9][0-9]{5,11}$/.test(f.source_id)){
    const link='https://movie.douban.com/subject/'+f.source_id+'/'
    h+='<p><a target="_blank" rel="noopener noreferrer" href="'+link+'">豆瓣原条目 ↗</a></p>'
@@ -131,15 +178,20 @@ async function showFilm(id){
   h+='<details><summary>'+sourceLabel(f.source_site)+'参考分 '+f.source_score+' / 10　·　不计入本站</summary>'+f.samples.map(s=>'<p>'+esc(s.excerpt)+'</p>').join('')+'</details><hr>'
  if(me){
   h+='<h3>我的记录</h3><div class="row"><select id="state">'+['想看','在看','看过'].map((s,i)=>{let v=['wish','watching','watched'][i];return '<option value="'+v+'" '+(mark?.state===v?'selected':'')+'>'+s+'</option>'}).join('')+'</select>'+button('保存标记',"writeFilm('mark','PUT',{state:$('state').value})")+(mark?button('取消标记',"writeFilm('mark','DELETE')"):'')+'</div>'
-  h+='<div id="stars"><b>我的评分</b><div id="choices" role="group" aria-label="选择星级">'+[1,2,3,4,5].map(n=>'<button type="button" aria-label="'+n+' 星" title="'+n+' 星">★</button>').join('')+'</div><button id="undoRating" hidden>撤销评分</button></div><div id="saveStatus" role="status"></div>'
-  h+='<textarea id="body" placeholder="写下短评">'+esc(review?.body)+'</textarea><div class="row">'+button(review?'修改短评':'发表短评',"writeFilm('review','"+(review?'PATCH':'POST')+"',{body:$('body').value})",'primary')+(review?button('删除短评',"writeFilm('review','DELETE')"):'')+'</div><hr>'
+
  }
  h+='<h3>站内短评 · '+f.reviews.length+'</h3>'
  for(const r of f.reviews){
   h+=userBtn(r.user_id,r.nickname)+'　有用 '+r.likes+'<p>'+esc(r.body)+'</p>'
   if(me&&me.id!==r.user_id)h+=button('有用',"like("+r.id+",'POST')")+button('取消赞',"like("+r.id+",'DELETE')")
  }
- display(h)
+ let evaluation='<div id="evaluation">登录后即可点星评分、发表短评。</div>'
+ if(me){
+  evaluation='<div id="evaluation">'
+  evaluation+='<div id="stars"><b>我的评分</b><div id="choices" role="group" aria-label="选择星级">'+[1,2,3,4,5].map(n=>'<button type="button" aria-label="'+n+' 星" title="'+n+' 星">★</button>').join('')+'</div><button id="undoRating" hidden>撤销评分</button></div><div id="saveStatus" role="status"></div>'
+  evaluation+='<textarea id="body" placeholder="写下短评">'+esc(review?.body)+'</textarea><div class="row">'+button(review?'修改短评':'发表短评',"writeFilm('review','"+(review?'PATCH':'POST')+"',{body:$('body').value})",'primary')+(review?button('删除短评',"writeFilm('review','DELETE')"):'')+'</div></div>'
+ }
+ display(h.replace('<!--evaluation-->',()=>evaluation),true)
  if(me)bindRating(id,Number(rating?.stars||0))
 }
 function bindRating(id,saved){
@@ -168,7 +220,7 @@ function bindRating(id,saved){
      message(target?'正在保存 '+target+' 星…':'正在撤销…')
      await api('films/'+id+'/rating',target?(saved?'PATCH':'POST'):'DELETE',target?{stars:target}:undefined)
      saved=target
-     if(!box.isConnected)return
+     if(!box.isConnected){await browse(ranking);return}
      paint(saved)
     }
     message(saved?'已保存 '+saved+' 星 · 点星可改分':'已撤销评分 · 点星即可重新评分')
@@ -230,5 +282,8 @@ async function social(){
  for(const v of await api('me/feed'))h+='<p>'+userBtn(v.user_id,v.nickname)+'　'+openFilm(v.film_id,v.title)+'　'+(v.stars?v.stars+' 星':'')+' '+esc(v.body)+'</p>'
  display(h)
 }
-session();search()
+session()
+browse()
+if(filmId())showFilm(filmId())
+else listView()
 </script></html>
